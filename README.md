@@ -1,6 +1,6 @@
 # LabTrack — Scenario B: Diagnostic Laboratory
 
-**Demo Video:** https://www.loom.com/share/2a3739f0025f480eb2170584eaf82987
+**Live Demo:** https://labtracker-mu.vercel.app/ · **Loom Walkthrough:** https://www.loom.com/share/2a3739f0025f480eb2170584eaf82987
 
 ## 1. Problem Selected
 Patients get anxious because front desks give guesswork ETAs, lab staff cannot quickly see where delayed samples are stuck, and releasing a wrong report is far worse than releasing a late one.
