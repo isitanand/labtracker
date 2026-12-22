@@ -42,9 +42,9 @@ flowchart LR
 - **Safety & Reliability (`state-machine.js`):** UUID idempotency, out-of-order offline protection, duplicate QR collision block (with 4-digit manual fallback), per-test exception targeting, and a hard `403` lock preventing release of unapproved abnormal results.
 
 ## 6. How to Run
-Open `index.html` in any browser (zero build or install required), or deploy the folder directly to Vercel.
+Open `index.html` in any browser (zero build or install required). You can also open it directly using the live Vercel link: https://labtracker-mu.vercel.app/
 
 ## 7. With 5 Additional Hours
-1. Replace in-memory state with a Postgres/SQLite backend and `UNIQUE(client_event_id)` constraints.
-2. Integrate a real camera QR scanner (`html5-qrcode`) for field and lab devices.
-3. Add WhatsApp/SMS notifications for delays, recollections, and report releases.
+1. Swap the mock state for Postgres/SQLite with a `UNIQUE(client_event_id)` constraint.
+2. Add WhatsApp delay alerts.
+3. Allow optional partial releases for normal tests.
