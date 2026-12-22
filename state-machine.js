@@ -102,7 +102,7 @@ function applyEvent(state, event) {
       }
       sample.qrCode = qr;
       sample.status = "Collected";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Collected", `Bound sticker ${qr} to ${sample.id} & marked Collected`);
       return { ok: true };
     }
@@ -114,7 +114,7 @@ function applyEvent(state, event) {
       }
       sample.status = "In Transit";
       sample.inTransitSince = DEMO_NOW;
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("In Transit", "Phlebotomist left for lab");
       return { ok: true };
     }
@@ -122,14 +122,14 @@ function applyEvent(state, event) {
     case "RECEIVE": {
       sample.status = "Received";
       sample.inTransitSince = null;
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Received", "QR scanned at lab intake desk");
       return { ok: true };
     }
 
     case "START_TESTING": {
       sample.status = "Testing";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Testing", "Loaded onto analyzer");
       return { ok: true };
     }
@@ -142,7 +142,7 @@ function applyEvent(state, event) {
         sample.tests[0];
       target.retestCount += 1;
       sample.status = "Testing";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Testing", `Re-test #${target.retestCount} flagged on ${target.code} (suspicious reading)`);
       return { ok: true };
     }
@@ -155,7 +155,7 @@ function applyEvent(state, event) {
       target.isAbnormal = true;
       target.doctorApproved = false;
       sample.status = "Doctor Review";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Doctor Review", `Critical/abnormal value on ${target.code} — LOCKED for pathologist review`);
       return { ok: true };
     }
@@ -167,7 +167,7 @@ function applyEvent(state, event) {
         return { ok: false, reason: "SAFETY BLOCK: Abnormal test requires Doctor Review first." };
       }
       sample.status = "Tech Verified";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Tech Verified", "Technician verified results");
       return { ok: true };
     }
@@ -177,7 +177,7 @@ function applyEvent(state, event) {
         if (t.isAbnormal) t.doctorApproved = true;
       });
       sample.status = "Tech Verified";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Tech Verified", "Pathologist reviewed & signed off abnormal result");
       return { ok: true };
     }
@@ -200,7 +200,7 @@ function applyEvent(state, event) {
         };
       }
       sample.status = "Released";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Released", "Final verified report released to patient");
       return { ok: true };
     }
@@ -208,7 +208,7 @@ function applyEvent(state, event) {
     case "REJECT": {
       sample.status = "Rejected";
       sample.rejectionReason = event.reason || "Hemolyzed / insufficient volume";
-      sample.lastUpdatedAt = Date.now();
+      sample.lastUpdatedAt = DEMO_NOW;
       record("Rejected", `Sample rejected (${sample.rejectionReason}) — Front Desk alerted for free recollect`);
       return { ok: true };
     }

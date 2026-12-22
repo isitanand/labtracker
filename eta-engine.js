@@ -70,6 +70,11 @@ function calculateTestETA(test, sample, machineQueueCount, nowTs = DEMO_NOW) {
     steps.push("Estimated transport to lab (+45 min)");
   }
 
+  // Already verified? Clear message, zero blank breakdown!
+  if (sample.status === "Tech Verified") {
+    return { etaTs: nowTs, steps: ["Testing & verification complete — ready for final release."] };
+  }
+
   // Initial processing (skip only if sample is fully Tech Verified)
   if (sample.status !== "Tech Verified") {
     if (meta.type === "continuous") {
