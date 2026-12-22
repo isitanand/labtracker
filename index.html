@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabTrack — Diagnostic Lab Tracker &amp; Dynamic ETA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5c52'/><text x='16' y='21' font-size='15' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'>LT</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">LT</div>
+      <div>
+        <h1>LabTrack</h1>
+        <p class="sub">Sample safety &amp; honest ETAs for neighbourhood labs</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="clock-pill" id="clockDisplay">🕒 10:15 AM</span>
+      <button class="btn ghost" id="resetBtn">Reset Demo</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Role Views">
+    <button class="tab-btn active" data-tab="home">1. Home Collection</button>
+    <button class="tab-btn" data-tab="lab">2. Lab Tech Kiosk</button>
+    <button class="tab-btn" data-tab="desk">3. Front Desk</button>
+    <button class="tab-btn" data-tab="patient">4. Patient View</button>
+  </nav>
+
+  <main>
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <section id="tab-home"></section>
+    <section id="tab-lab" class="hidden"></section>
+    <section id="tab-desk" class="hidden"></section>
+    <section id="tab-patient" class="hidden"></section>
+
+    <details class="audit-drawer">
+      <summary>
+        <span><strong>Audit Log</strong> (<code>sample_events</code>)</span>
+        <span class="small" id="auditCount">0 events</span>
+      </summary>
+      <div id="auditLog" class="log-list"></div>
+    </details>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="eta-engine.js"></script>
+  <script src="state-machine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
